@@ -6,7 +6,7 @@ Step by Step hilft dir, Tanzfiguren mit eigenen Videos, Beschreibungen und Tags 
 
 [Step by Step Local PWA öffnen](https://rodriges17.github.io/StepByStepLocalPWA/)
 
-Unter Android kannst du die App im Chrome-Menü installieren. Auf iPhone oder iPad öffnest du sie in Safari und wählst **Teilen → Zum Home-Bildschirm**. Nach dem ersten vollständigen Laden ist sie offline nutzbar.
+Unter Android kannst du die App im Chrome-Menü installieren. Auf iPhone oder iPad öffnest du sie in Safari und wählst **Teilen → Zu Home-Bildschirm hinzufügen**. Aktiviere **Als Web-App öffnen**, falls der Schalter angezeigt wird. Nach dem ersten vollständigen Laden ist sie offline nutzbar. [Installation und erste Schritte](https://rodriges17.github.io/StepByStepCloudPWA/anleitungen/installation.html)
 
 ## Figuren und Speicher
 
@@ -14,6 +14,8 @@ Unter Android kannst du die App im Chrome-Menü installieren. Auf iPhone oder iP
 - Der Lernplayer bietet Videowahl, Wiedergabegeschwindigkeit, Hoch- und Querformat, Fit/Crop sowie Gesamt- und A–B-Schleifen.
 - Figuren liegen im App-Speicher oder in einem verbundenen Geräteordner. Geräteordner hängen vom Browser und seinen Berechtigungen ab.
 - Einzelne Figuren lassen sich als ZIP teilen. Ein vollständiges Backup enthält zusätzlich die Lernstände.
+
+[Figuren anlegen und üben](https://rodriges17.github.io/StepByStepCloudPWA/anleitungen/ueben.html) · [Speicher, Backup und Figuren-ZIP](https://rodriges17.github.io/StepByStepCloudPWA/anleitungen/speicher.html)
 
 ### Wechsel von der bisherigen App-Adresse
 

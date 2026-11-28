@@ -1,4 +1,4 @@
-const APP_VERSION = '2026-11-28-figure-filter-strip-v1';
+const APP_VERSION = '2026-11-28-figure-list-toolbar-v1';
 import { initBackup } from './backup-ui.js';
 import { createFileDelivery } from './file-delivery.js';
 import { createFigureZipWorkflow } from './figure-zip.js';

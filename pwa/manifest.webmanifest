@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Step by Step",
+  "short_name": "Step by Step",
+  "lang": "de",
+  "description": "Eigene Tanzfiguren und Videos lokal verwalten, offline lernen und per ZIP austauschen.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17121f",
+  "theme_color": "#17121f",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

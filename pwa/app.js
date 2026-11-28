@@ -1,4 +1,4 @@
-const APP_VERSION = '2026-11-28-folder-name-v1';
+const APP_VERSION = '2026-11-28-figure-search-v1';
 import { initBackup } from './backup-ui.js';
 import { createFileDelivery } from './file-delivery.js';
 import { createFigureZipWorkflow } from './figure-zip.js';
@@ -123,6 +123,18 @@ function changed() { channel?.postMessage('changed'); }
 channel?.addEventListener('message', () => refresh());
 window.addEventListener('focus', () => refresh());
 $('search').addEventListener('input', renderOverview);
+$('openFigureSearch').onclick = () => {
+  $('figureSearch').hidden = false;
+  $('openFigureSearch').setAttribute('aria-expanded', 'true');
+  $('search').focus({ preventScroll: true });
+};
+$('closeFigureSearch').onclick = () => {
+  $('search').value = '';
+  $('figureSearch').hidden = true;
+  $('openFigureSearch').setAttribute('aria-expanded', 'false');
+  $('openFigureSearch').focus({ preventScroll: true });
+  renderOverview();
+};
 // Native select pickers can retain :focus-visible after a touch selection.
 // Keep focus for keyboard users, but dismiss the completed touch interaction.
 let sortPointerType = '';

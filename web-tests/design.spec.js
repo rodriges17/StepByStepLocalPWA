@@ -30,3 +30,34 @@ test('local app keeps the header and last figure menu visible without cloud cont
  await page.locator('#closeInfoTop').tap();
  expect(external).toEqual([]);expect(errors).toEqual([]);
 });
+
+test('figure search opens focused and clears only its query while offline', async ({ page, context }) => {
+  await page.goto('/pwa/');
+  await expect(page.locator('html')).toHaveAttribute('data-offline-status', 'ready', { timeout: 30000 });
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await page.evaluate(async () => {
+    const { saveFigure } = await import('/pwa/storage.js');
+    const blob = new Blob(['test media'], { type: 'video/mp4' });
+    for (const [title, status, tag] of [['Drehung', 'Neu', 'Salsa'], ['Grundschritt', 'Neu', 'Salsa'], ['Ocho', 'Neu', 'Tango'], ['Cross Body', 'Sitzt', 'Salsa']]) {
+      await saveFigure({ id: crypto.randomUUID(), title, description: '', status, tags: [tag] }, [
+        { id: crypto.randomUUID(), name: 'Video', blob, duration: 6, confirmed: true }
+      ]);
+    }
+  });
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('.figure-card')).toHaveCount(4);
+  await page.getByRole('button', { name: 'Neu', exact: true }).tap();
+  await page.getByRole('button', { name: 'Tags', exact: true }).tap();
+  await page.getByRole('button', { name: 'Salsa', exact: true }).tap();
+  const search = page.getByRole('searchbox', { name: 'Figur suchen' });
+  await expect(search).toBeHidden();
+  await page.getByRole('button', { name: 'Suche öffnen' }).tap();
+  await expect(search).toBeFocused();
+  await search.fill('Drehung');
+  await expect(page.locator('.figure-card')).toHaveCount(1);
+  await expect(page.locator('.figure-card')).toContainText('Drehung');
+  await page.getByRole('button', { name: 'Suche schliessen' }).tap();
+  await expect(search).toBeHidden();
+  await expect(page.locator('.figure-card')).toHaveCount(2);
+});

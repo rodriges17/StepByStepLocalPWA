@@ -10,7 +10,7 @@ Unter Android kannst du die App im Chrome-Menü installieren. Auf iPhone oder iP
 
 ## Figuren und Speicher
 
-- Pro Figur kannst du mehrere Videos, eine Beschreibung, Tags und einen Lernstand speichern.
+- Pro Figur kannst du mehrere Videos, eine Beschreibung, Tags und einen Lernstand speichern. Die Freitextsuche durchsucht Figurentitel. Tags und Lernstände haben eigene Filter.
 - Der Lernplayer bietet Videowahl, Wiedergabegeschwindigkeit, Hoch- und Querformat, Fit/Crop sowie Gesamt- und A–B-Schleifen.
 - Figuren liegen im App-Speicher oder in einem verbundenen Geräteordner. Geräteordner hängen vom Browser und seinen Berechtigungen ab.
 - Einzelne Figuren lassen sich als ZIP teilen. Ein vollständiges Backup enthält zusätzlich die Lernstände.
@@ -29,9 +29,9 @@ npm test
 python3 -m http.server 4173
 ```
 
-Öffne lokal [http://localhost:4173/pwa/](http://localhost:4173/pwa/). Der App-Code liegt in `pwa/`. Die Browser-Tests in `web-tests/` laufen mit Playwright und FFmpeg. Der [Pages-Workflow](.github/workflows/pwa.yml) zeigt die Einrichtung, testet auf Chromium und WebKit und prüft nach Veröffentlichung den Importdialog auf der Live-Seite. In den Pages-Einstellungen ist **GitHub Actions** als Veröffentlichungsquelle vorgesehen.
+Öffne lokal [http://localhost:4173/pwa/](http://localhost:4173/pwa/). Der App-Code liegt in `pwa/`. Für die Browser-Tests beende den manuellen Server. Installiere die Browser mit `npx playwright install chromium webkit` und starte die Tests mit `npm run test:browser`. Die Medienfixtures für CI werden mit FFmpeg erzeugt. Der [Pages-Workflow](.github/workflows/pwa.yml) zeigt die Einrichtung, testet auf Chromium und WebKit und prüft nach Veröffentlichung den Importdialog auf der Live-Seite. In den Pages-Einstellungen ist **GitHub Actions** als Veröffentlichungsquelle vorgesehen.
 
-Der [PWA-Testbericht](PWA-TESTBERICHT.md) dokumentiert historische Tests vor dem Umzug.
+Die aktuellen Ergebnisse stehen unter [GitHub Actions](https://github.com/rodriges17/StepByStepLocalPWA/actions/workflows/pwa.yml).
 
 ## Figuren zwischen PWAs teilen
 

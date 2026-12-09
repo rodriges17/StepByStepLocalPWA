@@ -1,4 +1,4 @@
-const APP_VERSION = '2026-11-28-figure-list-toolbar-v1';
+const APP_VERSION = '2026-12-09-compact-figure-search-v1';
 import { initBackup } from './backup-ui.js';
 import { createFileDelivery } from './file-delivery.js';
 import { createFigureZipWorkflow } from './figure-zip.js';
@@ -49,7 +49,7 @@ function placeFigureMenu(menu, anchor) {
   const header = document.querySelector('.overview-filters')?.getBoundingClientRect();
   const footer = document.querySelector('body > .bottom-nav')?.getBoundingClientRect();
   const top = Math.max(margin, (header?.bottom ?? 0) + margin);
-  const bottom = Math.min(window.innerHeight, footer?.top ?? window.innerHeight) - margin;
+  const bottom = Math.min(window.innerHeight, footer?.height ? footer.top : window.innerHeight) - margin;
   menu.style.maxHeight = `${Math.max(44, bottom - top)}px`;
   const size = menu.getBoundingClientRect();
   const trigger = anchor.getBoundingClientRect();
@@ -60,6 +60,7 @@ function placeFigureMenu(menu, anchor) {
   menu.style.right = 'auto';
 }
 window.addEventListener('scroll', () => closeMenus(), { passive: true });
+$('figureScroll').addEventListener('scroll', closeMenus, { passive: true });
 window.addEventListener('resize', () => closeMenus());
 function closeMenus() { document.querySelectorAll('.card-menu').forEach(n => n.remove()); document.querySelectorAll('.card-options').forEach(n => n.setAttribute('aria-expanded', 'false')); }
 async function refresh() {
@@ -123,18 +124,31 @@ function changed() { channel?.postMessage('changed'); }
 channel?.addEventListener('message', () => refresh());
 window.addEventListener('focus', () => refresh());
 $('search').addEventListener('input', renderOverview);
+function setFigureSearch(open) {
+  $('overview').classList.toggle('is-searching', open);
+  $('figureSearch').hidden = !open;
+  $('openFigureSearch').setAttribute('aria-expanded', String(open));
+  if (!open) {
+    $('search').value = '';
+    $('openFigureSearch').focus({ preventScroll: true });
+    renderOverview();
+  }
+}
 $('openFigureSearch').onclick = () => {
-  $('figureSearch').hidden = false;
-  $('openFigureSearch').setAttribute('aria-expanded', 'true');
+  history.pushState({ ...history.state, figureSearch: true }, '');
+  setFigureSearch(true);
   $('search').focus({ preventScroll: true });
 };
 $('closeFigureSearch').onclick = () => {
-  $('search').value = '';
-  $('figureSearch').hidden = true;
-  $('openFigureSearch').setAttribute('aria-expanded', 'false');
-  $('openFigureSearch').focus({ preventScroll: true });
-  renderOverview();
+  if (history.state?.figureSearch) history.back();
 };
+$('search').addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.isComposing) $('search').blur();
+  if (event.key === 'Escape' && !event.isComposing) {
+    event.preventDefault();
+    $('search').blur();
+  }
+});
 // Native select pickers can retain :focus-visible after a touch selection.
 // Keep focus for keyboard users, but dismiss the completed touch interaction.
 let sortPointerType = '';
@@ -295,6 +309,8 @@ window.addEventListener('popstate', async event => {
     cleanupEditor();
   }
   if (learning && target !== 'player') closePlayer();
+  const searchOpen = Boolean(event.state?.figureSearch);
+  if (target === 'home' && searchOpen !== !$('figureSearch').hidden) setFigureSearch(searchOpen);
   route = target === 'home' ? 'home' : 'home';
 });
 window.addEventListener('beforeunload', event => { if (editor && (editor.busy || isDirty())) { event.preventDefault(); event.returnValue = ''; } });
@@ -307,6 +323,11 @@ async function openPlayer(figure) {
     loop.clear(); $('playerTitle').textContent = figure.title; $('playerDescription').textContent = figure.description;
     $('playerVideoChoice').replaceChildren(); records.forEach((record, index) => { const option = el('option', '', record.name || `Video ${index + 1}`); option.value = String(index); $('playerVideoChoice').append(option); });
     $('playerVideoChoice').parentElement.hidden = records.length <= 1; $('speed').value = '1'; $('fitCrop').textContent = 'Fit'; $('fitCrop').setAttribute('aria-pressed', 'false'); $('fullLoop').setAttribute('aria-pressed', 'false'); $('rotatePlayer').setAttribute('aria-pressed', 'false');
+    const searching = !$('figureSearch').hidden;
+    if (searching) {
+      learning.searchScrollTop = $('figureScroll').scrollTop;
+      $('search').blur();
+    }
     $('videoStage').classList.remove('crop'); $('playerScreen').classList.remove('is-landscape'); $('playerScreen').hidden = false; $('overview').hidden = true; $('overview').inert = true; document.body.classList.add('playing-screen');
     pushRoute('player'); loadPlayerVideo(0, false); $('playerBack').focus();
   } catch (error) { toast(storageMessage(error)); } finally { opening = false; }
@@ -383,9 +404,11 @@ $('playerVideoChoice').onchange = () => { if (learning) loadPlayerVideo(Number($
 $('fullscreen').onclick = async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else if ($('playerScreen').requestFullscreen) await $('playerScreen').requestFullscreen(); else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); else toast('Diese Ansicht nutzt bereits die verfügbare Displayfläche.'); } catch { toast('Vollbild wird von diesem Browser nicht freigegeben.'); } };
 $('playerBack').onclick = () => history.back();
 function closePlayer() {
+  const searchScrollTop = learning?.searchScrollTop;
   ++playerLoad;
   pause(); video.removeAttribute('src'); video.load(); releaseURL(videoURL); videoURL = null; learning = null; loop.clear();
   $('playerScreen').hidden = true; $('overview').hidden = false; $('overview').inert = false; document.body.classList.remove('playing-screen');
+  if (searchScrollTop !== undefined) $('figureScroll').scrollTop = searchScrollTop;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen();
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); previewVideo.pause(); } else refresh(); });

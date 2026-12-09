@@ -1,4 +1,4 @@
-const APP_VERSION = '2026-12-09-compact-figure-search-v1';
+const APP_VERSION = '2026-12-09-title-only-figure-search-v1';
 import { initBackup } from './backup-ui.js';
 import { createFileDelivery } from './file-delivery.js';
 import { createFigureZipWorkflow } from './figure-zip.js';

@@ -1,4 +1,4 @@
-const APP_VERSION = '2026-12-11-figure-menu-v1';
+const APP_VERSION = '2026-12-11-figure-menu-v2';
 import { initBackup } from './backup-ui.js';
 import { createFileDelivery } from './file-delivery.js';
 import { createFigureZipWorkflow } from './figure-zip.js';
@@ -191,9 +191,9 @@ function consumeOutsideFigureMenuEvent(event) {
   if (!figureMenu || figureMenu.menu.contains(event.target)) return;
   event.preventDefault();
   event.stopImmediatePropagation();
-  if (event.type !== 'pointerdown') closeMenus();
+  closeMenus();
 }
-for (const type of ['pointerdown', 'click', 'contextmenu']) {
+for (const type of ['click', 'contextmenu']) {
   document.addEventListener(type, consumeOutsideFigureMenuEvent, true);
 }
 $('tagsButton').onclick = () => {
